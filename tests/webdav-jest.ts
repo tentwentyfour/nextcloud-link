@@ -1,3 +1,5 @@
+/// <reference types="jest" />
+
 import { NotFoundError, OcsError, ConflictError } from '../source/errors';
 import configuration               from './configuration';
 import Stream                      from 'stream';

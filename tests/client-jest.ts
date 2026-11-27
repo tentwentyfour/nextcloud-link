@@ -1,3 +1,5 @@
+/// <reference types="jest" />
+
 import { OcsError } from '../source/errors';
 import NextcloudClient             from '../source/client';
 import configuration               from './configuration';
@@ -438,7 +440,7 @@ describe('Webdav new integration', function testWebdavIntegration() {
 
         expect(clientActivities).toHaveLength(1);
         expect(errorWhenRequestingOtherUserActivities).toBeTruthy();
-      });
+      }, 10000);
 
       describe('sharing API', () => {
         const password1 = 'as90123490j09jdsad';

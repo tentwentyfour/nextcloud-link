@@ -1,3 +1,5 @@
+/// <reference types="jest" />
+
 import NextcloudClient from '../source/client';
 import configuration   from './configuration';
 import { execSync }    from 'child_process';

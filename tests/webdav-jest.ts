@@ -58,14 +58,61 @@ describe('Webdav new integration', function testWebdavIntegration() {
       const readStream = new Stream.Readable();
       const writeStream = new Stream.Writable();
 
-      try { await client.get(path); fail('Should have thrown'); } catch (error) { expect(error instanceof NotFoundError).toBeTruthy(); }
-      try { await client.getFiles(path); fail('Should have thrown'); } catch (error) { expect(error instanceof NotFoundError).toBeTruthy(); }
-      try { await client.put(nestedPath, ''); fail('Should have thrown'); } catch (error) { expect(error instanceof NotFoundError).toBeTruthy(); }
-      try { await client.rename(path, path2); fail('Should have thrown'); } catch (error) { expect(error instanceof NotFoundError).toBeTruthy(); }
-      try { await client.getReadStream(nestedPath); fail('Should have thrown'); } catch (error) { expect(error instanceof NotFoundError).toBeTruthy(); }
-      try { await client.getWriteStream(nestedPath); fail('Should have thrown'); } catch (error) { expect(error instanceof NotFoundError).toBeTruthy(); }
-      try { await client.uploadFromStream(nestedPath, readStream); fail('Should have thrown'); } catch (error) { expect(error instanceof NotFoundError).toBeTruthy(); }
-      try { await client.downloadToStream(nestedPath, writeStream); fail('Should have thrown'); } catch (error) { expect(error instanceof NotFoundError).toBeTruthy(); }
+      try {
+        await client.get(path);
+        fail('Should have thrown');
+      } catch (error) {
+        expect(error instanceof NotFoundError).toBeTruthy();
+      }
+
+      try {
+        await client.getFiles(path);
+        fail('Should have thrown');
+      } catch (error) {
+        expect(error instanceof NotFoundError).toBeTruthy();
+      }
+
+      try {
+        await client.put(nestedPath, '');
+        fail('Should have thrown');
+      } catch (error) {
+        expect(error instanceof NotFoundError).toBeTruthy();
+      }
+
+      try {
+        await client.rename(path, path2);
+        fail('Should have thrown');
+      } catch (error) {
+        expect(error instanceof NotFoundError).toBeTruthy();
+      }
+
+      try {
+        await client.getReadStream(nestedPath);
+        fail('Should have thrown');
+      } catch (error) {
+        expect(error instanceof NotFoundError).toBeTruthy();
+      }
+
+      try {
+        await client.getWriteStream(nestedPath);
+        fail('Should have thrown');
+      } catch (error) {
+        expect(error instanceof NotFoundError).toBeTruthy();
+      }
+
+      try {
+        await client.uploadFromStream(nestedPath, readStream);
+        fail('Should have thrown');
+      } catch (error) {
+        expect(error instanceof NotFoundError).toBeTruthy();
+      }
+
+      try {
+        await client.downloadToStream(nestedPath, writeStream);
+        fail('Should have thrown');
+      } catch (error) {
+        expect(error instanceof NotFoundError).toBeTruthy();
+      }
     });
   });
 

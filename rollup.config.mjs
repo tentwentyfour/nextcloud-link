@@ -31,7 +31,7 @@ const config = [
       }
     ],
     plugins: [
-      typescript({ declaration: false, sourceMap: true, inlineSources: true }),
+      typescript({ declaration: false, sourceMap: true, inlineSources: true, outDir: null }),
       nopePolyFill()
     ],
     external: ['lonad', 'webdav', 'axios']
@@ -51,7 +51,7 @@ const config = [
         resolveOnly: ['lonad'],
       }),
       commonjs(),
-      typescript({ declaration: false }),
+      typescript({ declaration: false, outDir: null }),
       nopePolyFill()
     ],
   }

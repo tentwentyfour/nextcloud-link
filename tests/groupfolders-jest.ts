@@ -100,7 +100,7 @@ describe('Groupfolders integration', function testGroupfoldersIntegration() {
     it('should throw an error if the requested groupfolder does not exist', async () => {
       await expect(client.groupfolders.getFolder(999))
       .rejects
-      .toThrowError(/Unable to get groupfolder '999': Not Found/);
+      .toThrow(/Unable to get groupfolder '999': Not Found/);
     });
   });
 
@@ -122,13 +122,13 @@ describe('Groupfolders integration', function testGroupfoldersIntegration() {
 
       await expect(client.groupfolders.getFolder(3))
       .rejects
-      .toThrowError(/Unable to get groupfolder '3': Not Found/);
+      .toThrow(/Unable to get groupfolder '3': Not Found/);
     });
 
     it('should throw an error if the groupfolder does not exist', async () => {
       await expect(client.groupfolders.removeFolder(999))
       .rejects
-      .toThrowError(/Unable to delete groupfolder '999': Not Found/);
+      .toThrow(/Unable to delete groupfolder '999': Not Found/);
     });
   });
 
@@ -164,7 +164,7 @@ describe('Groupfolders integration', function testGroupfoldersIntegration() {
     it('should throw an error when adding group to non-existing groupfolder', async () => {
       await expect(client.groupfolders.addGroup(groupfolderId + 100, group))
       .rejects
-      .toThrowError(new RegExp(`Unable to add group to groupfolder '${groupfolderId + 100}': Not Found`));
+      .toThrow(new RegExp(`Unable to add group to groupfolder '${groupfolderId + 100}': Not Found`));
     });
 
     it('should set group permissions on existing groupfolder', async () => {
@@ -180,7 +180,7 @@ describe('Groupfolders integration', function testGroupfoldersIntegration() {
     it('should throw an error when setting group permissions on non-existing groupfolder', async () => {
       await expect(client.groupfolders.setPermissions(groupfolderId + 100, group, 1))
       .rejects
-      .toThrowError(new RegExp(`Unable to set groupfolder permissions '${groupfolderId + 100}': Not Found`));
+      .toThrow(new RegExp(`Unable to set groupfolder permissions '${groupfolderId + 100}': Not Found`));
     });
 
     it('should remove group from existing groupfolder', async () => {
@@ -220,7 +220,7 @@ describe('Groupfolders integration', function testGroupfoldersIntegration() {
     it('should throw an error when enabling ACL on non-existing groupfolder', async () => {
       await expect(client.groupfolders.enableACL(groupfolderId + 100, true))
       .rejects
-      .toThrowError(new RegExp(`Unable to enable ACL for groupfolder '${groupfolderId + 100}': Not Found`));
+      .toThrow(new RegExp(`Unable to enable ACL for groupfolder '${groupfolderId + 100}': Not Found`));
     });
   });
 
@@ -298,7 +298,7 @@ describe('Groupfolders integration', function testGroupfoldersIntegration() {
     it('should throw an error when setting quota on non-existing groupfolder', async () => {
       await expect(client.groupfolders.setQuota(groupfolderId + 100, 1000))
       .rejects
-      .toThrowError(new RegExp(`Unable to set groupfolder quota '${groupfolderId + 100}': Not Found`));
+      .toThrow(new RegExp(`Unable to set groupfolder quota '${groupfolderId + 100}': Not Found`));
     });
   });
 
@@ -325,7 +325,7 @@ describe('Groupfolders integration', function testGroupfoldersIntegration() {
     it('should throw an error when renaming non-existing groupfolder', async () => {
       await expect(client.groupfolders.renameFolder(groupfolderId + 100, 'new name'))
       .rejects
-      .toThrowError(new RegExp(`Unable to rename groupfolder '${groupfolderId + 100}': Not Found`));
+      .toThrow(new RegExp(`Unable to rename groupfolder '${groupfolderId + 100}': Not Found`));
     });
   });
 });

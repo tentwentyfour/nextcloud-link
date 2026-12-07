@@ -5,7 +5,7 @@ import { createDetailProperty } from './webdav.utils';
 export async function getCreatorByPath(path: string) : Promise<string> {
   const self: NextcloudClientInterface = this;
 
-  let result = null;
+  let result;
 
   try {
     const folderProperties = await self.getPathInfo(path, {
@@ -27,7 +27,7 @@ export async function getCreatorByPath(path: string) : Promise<string> {
 export async function getCreatorByFileId(fileId: number | string) : Promise<string> {
   const self: NextcloudClientInterface = this;
 
-  let result = null;
+  let result;
 
   try {
     const activities = await self.activities.get(fileId, 'asc', 1);

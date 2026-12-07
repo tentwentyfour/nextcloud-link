@@ -5806,7 +5806,7 @@ async function pipeStreams(readStream, writeStream) {
 
 async function getCreatorByPath(path) {
     const self = this;
-    let result = null;
+    let result;
     try {
         const folderProperties = await self.getPathInfo(path, {
             details: true,
@@ -5824,7 +5824,7 @@ async function getCreatorByPath(path) {
 }
 async function getCreatorByFileId(fileId) {
     const self = this;
-    let result = null;
+    let result;
     try {
         const activities = await self.activities.get(fileId, 'asc', 1);
         const fileCreatedActivity = activities

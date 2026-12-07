@@ -1,15 +1,11 @@
 {
+  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "strict": false,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports":true,
-
-    "module": "esnext",
-    "moduleResolution": "Node16",
-    "types": ["node", "jest"],
+    "moduleResolution": "node",
+    "module": "esnext"
   },
-
   "include": [
-    "./tests/**/*"
+    "./tests/**/*",
+    "./source/**/*"
   ]
 }

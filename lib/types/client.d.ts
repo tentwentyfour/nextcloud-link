@@ -62,7 +62,7 @@ export declare class NextcloudClient extends NextcloudClientProperties implement
     remove: (path: string, options?: import("webdav").WebDAVMethodOptions) => Promise<void>;
     exists: (path: string, options?: import("webdav").WebDAVMethodOptions) => Promise<boolean>;
     move: (path: string, destination: string, options?: import("webdav").WebDAVMethodOptions) => Promise<void>;
-    put: (path: string, content: string | import("stream").Readable | import("webdav").BufferLike, options?: import("webdav").PutFileContentsOptions) => Promise<boolean>;
+    put: (path: string, content: string | import("webdav").BufferLike | import("stream").Readable, options?: import("webdav").PutFileContentsOptions) => Promise<boolean>;
     get: (path: string, options?: import("webdav").GetFileContentsOptions) => Promise<string | import("webdav").BufferLike | import("webdav").ResponseDataDetailed<string | import("webdav").BufferLike>>;
     getCreatorByFileId: typeof getCreatorByFileId;
     getCreatorByPath: typeof getCreatorByPath;
